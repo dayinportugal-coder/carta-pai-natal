@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carta do Pai Natal personalizada · grátis, em português</title>
+<meta name="description" content="Cria em 2 minutos uma carta do Pai Natal personalizada, o Certificado da Lista dos Bem-Comportados e a lista de desejos. Grátis, em português de Portugal, sem registo.">
+<meta property="og:title" content="Carta do Pai Natal personalizada">
+<meta property="og:description" content="Carta, certificado com selo dourado do Polo Norte, lista de desejos e recado para ler à criança. Grátis e sem registo.">
+<meta property="og:image" content="/assets/og.jpg">
+<meta name="theme-color" content="#7a1420">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/EBG-Reg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#" data-i18n="brand">✉ Correio do Polo Norte</a>
+  <div class="top-actions">
+    <button id="snowBtn" class="chip" type="button" aria-pressed="true" data-i18n="snowOn">❄ Neve: sim</button>
+    <button id="langBtn" class="chip" type="button" aria-label="Mudar língua">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="kicker" data-i18n="kicker">Oficina do Pai Natal · Polo Norte</p>
+  <h1 data-i18n="h1">Uma carta do Pai Natal só para a tua criança</h1>
+  <p class="lead" data-i18n="lead">Escreve o nome, uma boa ação do ano e o presente pedido. Em 2 minutos tens a carta, o Certificado da Lista dos Bem-Comportados e a lista de desejos, prontos a imprimir ou a enviar.</p>
+  <div class="countdown" aria-live="polite">
+    <span class="cd-label" id="cdLabel" data-i18n="cdLabel">Faltam para a Noite de Natal</span>
+    <div class="cd-boxes">
+      <div><b id="cdD">--</b><span data-i18n="days">dias</span></div>
+      <div><b id="cdH">--</b><span data-i18n="hours">horas</span></div>
+      <div><b id="cdM">--</b><span data-i18n="mins">min</span></div>
+      <div><b id="cdS">--</b><span data-i18n="secs">seg</span></div>
+    </div>
+  </div>
+  <a class="btn primary big" href="#oficina" data-i18n="start">Começar a carta</a>
+  <p class="trust" data-i18n="trust">Grátis · sem registo · os dados ficam só no teu dispositivo</p>
+</section>
+
+<main id="oficina" class="studio">
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-doc="letter" aria-selected="true" data-i18n="tLetter">✉ Carta</button>
+    <button role="tab" class="tab" data-doc="cert" aria-selected="false" data-i18n="tCert">★ Certificado</button>
+    <button role="tab" class="tab" data-doc="wish" aria-selected="false" data-i18n="tWish">🎁 Lista de desejos</button>
+    <button role="tab" class="tab" data-doc="story" aria-selected="false" data-i18n="tStory">📖 Recado para ler</button>
+  </nav>
+  <div class="grid">
+    <form id="form" class="panel" autocomplete="off">
+      <fieldset class="styles">
+        <legend data-i18n="lStyle">Estilo da carta</legend>
+        <label class="sw"><input type="radio" name="style" value="pergaminho" checked><span class="swatch s-perg"></span><span data-i18n="sPerg">Pergaminho</span></label>
+        <label class="sw"><input type="radio" name="style" value="floresta"><span class="swatch s-flor"></span><span data-i18n="sFlor">Floresta</span></label>
+        <label class="sw"><input type="radio" name="style" value="azulejo"><span class="swatch s-azul"></span><span data-i18n="sAzul">Azulejo</span></label>
+      </fieldset>
+      <label><span data-i18n="fName">Nome da criança</span><input name="name" maxlength="28" required data-i18n-ph="phName" placeholder="ex.: Matilde"></label>
+      <div class="row2">
+        <label><span data-i18n="fAge">Idade</span><input name="age" inputmode="numeric" maxlength="2" placeholder="7"></label>
+        <label><span data-i18n="fCity">Terra</span><input name="city" maxlength="32" data-i18n-ph="phCity" placeholder="ex.: Póvoa de Varzim"></label>
+      </div>
+      <label><span data-i18n="fDeed">Uma coisa boa que fez este ano</span><textarea name="deed" rows="2" maxlength="140" data-i18n-ph="phDeed" placeholder="ex.: aprendeste a ler e ajudaste sempre a pôr a mesa"></textarea><small data-i18n="hDeed">Escreve como se falasses com a criança («aprendeste…», «ajudaste…»).</small></label>
+      <label><span data-i18n="fGift">Presente pedido</span><input name="gift" maxlength="70" data-i18n-ph="phGift" placeholder="ex.: uma bicicleta azul"></label>
+      <label><span data-i18n="fMsg">Mensagem especial do Pai Natal (opcional)</span><textarea name="msg" rows="2" maxlength="180" data-i18n-ph="phMsg" placeholder="ex.: Continua a ser um bom irmão mais velho para o Tomás."></textarea></label>
+      <details class="more">
+        <summary data-i18n="more">Mais opções: data, carimbo e selo</summary>
+        <label><span data-i18n="fDate">Data da carta</span><input name="date" maxlength="30"></label>
+        <label><span data-i18n="fStamp">Texto do carimbo</span><input name="stamp" maxlength="22"></label>
+        <label><span data-i18n="fSeal">Cor do selo de cera</span>
+          <select name="seal"><option value="red" data-i18n="cRed">Vermelho</option><option value="green" data-i18n="cGreen">Verde pinheiro</option><option value="gold" data-i18n="cGold">Dourado</option><option value="blue" data-i18n="cBlue">Azul azulejo</option></select></label>
+      </details>
+      <div class="docopt" data-for="cert">
+        <label><span data-i18n="fReason">Motivo do certificado</span><input name="reason" maxlength="90" data-i18n-ph="phReason" placeholder="(se vazio, usa a boa ação)"></label>
+      </div>
+      <div class="docopt" data-for="wish">
+        <label><span data-i18n="fWishes">Desejos (um por linha, até 6)</span><textarea name="wishes" rows="4" maxlength="300" data-i18n-ph="phWishes" placeholder="uma bicicleta azul&#10;um livro de dinossauros"></textarea><small data-i18n="hWishes">As linhas vazias ficam para a criança escrever à mão.</small></label>
+      </div>
+      <button type="button" id="resetBtn" class="link" data-i18n="reset">Limpar tudo</button>
+    </form>
+
+    <section class="preview-wrap" aria-label="Pré-visualização">
+      <div id="docView" class="docview"><canvas id="doc" width="1240" height="1754" role="img" aria-label="Pré-visualização do documento"></canvas></div>
+      <article id="storyView" class="story" hidden></article>
+      <div class="actions">
+        <button type="button" class="btn primary" id="dlBtn" data-i18n="download">⬇ Guardar imagem</button>
+        <button type="button" class="btn" id="printBtn" data-i18n="print">🖨 Imprimir / PDF</button>
+        <button type="button" class="btn" id="shareBtn" data-i18n="share">🔗 Enviar à família</button>
+        <button type="button" class="btn" id="readBtn" hidden data-i18n="read">🔊 Ler em voz alta</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<section class="how">
+  <h2 data-i18n="howT">Como fazer a magia acontecer</h2>
+  <ol>
+    <li><b data-i18n="how1t">Escreve</b><span data-i18n="how1">Nome, idade, terra, uma boa ação e o presente. A carta muda enquanto escreves.</span></li>
+    <li><b data-i18n="how2t">Imprime ou envia</b><span data-i18n="how2">Imprime em A4 (em «tamanho real») ou envia o link aos avós e padrinhos: abre como um envelope do Polo Norte.</span></li>
+    <li><b data-i18n="how3t">Deixa junto ao sapatinho</b><span data-i18n="how3">Na noite de 24, a carta e o certificado à espera da criança na manhã de Natal.</span></li>
+  </ol>
+</section>
+
+<section class="pack">
+  <div class="pack-card">
+    <p class="kicker" data-i18n="packK">Pack de impressão premium</p>
+    <h2 data-i18n="packT">Queres a versão para imprimir em papel bonito?</h2>
+    <ul>
+      <li data-i18n="pk1">3 cartas em PDF A4 de alta qualidade, preenchíveis no computador</li>
+      <li data-i18n="pk2">Certificado de Bom Comportamento em PDF</li>
+      <li data-i18n="pk3">Carta da criança para o Pai Natal (2 folhas)</li>
+      <li data-i18n="pk4">2 envelopes «Correio Polo Norte» para imprimir e dobrar</li>
+    </ul>
+    <a class="btn gold big" href="https://netmend.gumroad.com/l/carta-pai-natal" target="_blank" rel="noopener" data-i18n="packBtn">Ver o pack · 4,99 €</a>
+    <p class="small" data-i18n="packNote">Download imediato. A app continua grátis para sempre.</p>
+  </div>
+  <div class="pack-card alt">
+    <p class="kicker" data-i18n="asK">Também grátis</p>
+    <h2 data-i18n="asT">Amigo Secreto e lista da Ceia</h2>
+    <p data-i18n="asP">Sorteio privado do amigo secreto, lista de compras da Consoada partilhada e postais de Natal. Sem registo.</p>
+    <a class="btn big" href="https://dayinportugal-coder.github.io/amigo-secreto/" target="_blank" rel="noopener" data-i18n="asBtn">Abrir o Amigo Secreto</a>
+  </div>
+</section>
+
+<section class="faq">
+  <h2 data-i18n="faqT">Perguntas frequentes</h2>
+  <details><summary data-i18n="q1">É mesmo grátis?</summary><p data-i18n="a1">Sim. Cria, imprime e envia quantas cartas quiseres. O pack premium é opcional.</p></details>
+  <details><summary data-i18n="q2">Para onde vão os dados da criança?</summary><p data-i18n="a2">Para lado nenhum. Tudo é feito no teu telemóvel ou computador. O link de envio leva os dados dentro do próprio link (depois do #), que não é enviado a nenhum servidor.</p></details>
+  <details><summary data-i18n="q3">Como imprimo com boa qualidade?</summary><p data-i18n="a3">Carrega em «Imprimir / PDF», escolhe A4 e «tamanho real» (100 %). Papel de 120 g/m² ou mais fica ainda mais bonito.</p></details>
+  <details><summary data-i18n="q4">Funciona sem internet?</summary><p data-i18n="a4">Depois da primeira visita, sim: podes instalar a app no ecrã inicial do telemóvel.</p></details>
+</section>
+
+<footer class="foot">
+  <p data-i18n="foot">Feito com carinho em Portugal por Pedro Carvalho · Day in Portugal</p>
+  <p class="small"><a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> · <span data-i18n="ai">Ilustrações criadas com apoio de ferramentas de IA; texto e app feitos por nós.</span></p>
+</footer>
+
+<div id="arrival" class="arrival" hidden>
+  <div class="arrival-inner">
+    <p class="kicker" data-i18n="arrK">Correio do Polo Norte</p>
+    <h2 id="arrTitle">Chegou uma carta!</h2>
+    <button type="button" class="envelope" id="envBtn" aria-label="Abrir a carta">
+      <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">PN</span>
+    </button>
+    <p class="small" data-i18n="arrTap">Toca no envelope para abrir</p>
+  </div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
