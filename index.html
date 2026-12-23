@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Carta do Pai Natal personalizada · grátis, em português</title>
 <meta name="description" content="Cria em 2 minutos uma carta do Pai Natal personalizada, o Certificado da Lista dos Bem-Comportados e a lista de desejos. Grátis, em português de Portugal, sem registo.">
 <meta property="og:title" content="Carta do Pai Natal personalizada">
 <meta property="og:description" content="Carta, certificado com selo dourado do Polo Norte, lista de desejos e recado para ler à criança. Grátis e sem registo.">
-<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image" content="https://dayinportugal-coder.github.io/carta-pai-natal/assets/og.jpg">
+<meta property="og:url" content="https://dayinportugal-coder.github.io/carta-pai-natal/">
+<link rel="canonical" href="https://dayinportugal-coder.github.io/carta-pai-natal/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#7a1420">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/icon-192.png">
-<link rel="apple-touch-icon" href="/assets/icon-192.png">
-<link rel="preload" href="/assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/EBG-Reg.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="preload" href="./assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/EBG-Reg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -61,7 +65,7 @@
       <label><span data-i18n="fName">Nome da criança</span><input name="name" maxlength="28" required data-i18n-ph="phName" placeholder="ex.: Matilde"></label>
       <div class="row2">
         <label><span data-i18n="fAge">Idade</span><input name="age" inputmode="numeric" maxlength="2" placeholder="7"></label>
-        <label><span data-i18n="fCity">Terra</span><input name="city" maxlength="32" data-i18n-ph="phCity" placeholder="ex.: Póvoa de Varzim"></label>
+        <label><span data-i18n="fCity">Terra</span><input name="city" maxlength="32" data-i18n-ph="phCity" placeholder="ex.: Porto"></label>
       </div>
       <label><span data-i18n="fDeed">Uma coisa boa que fez este ano</span><textarea name="deed" rows="2" maxlength="140" data-i18n-ph="phDeed" placeholder="ex.: aprendeste a ler e ajudaste sempre a pôr a mesa"></textarea><small data-i18n="hDeed">Escreve como se falasses com a criança («aprendeste…», «ajudaste…»).</small></label>
       <label><span data-i18n="fGift">Presente pedido</span><input name="gift" maxlength="70" data-i18n-ph="phGift" placeholder="ex.: uma bicicleta azul"></label>
@@ -87,7 +91,9 @@
       <article id="storyView" class="story" hidden></article>
       <div class="actions">
         <button type="button" class="btn primary" id="dlBtn" data-i18n="download">⬇ Guardar imagem</button>
-        <button type="button" class="btn" id="printBtn" data-i18n="print">🖨 Imprimir / PDF</button>
+        <button type="button" class="btn" id="pdfBtn" data-i18n="pdf">📄 Guardar PDF</button>
+        <button type="button" class="btn" id="imgShareBtn" data-i18n="shareImg">📤 Partilhar imagem</button>
+        <button type="button" class="btn" id="printBtn" data-i18n="print">🖨 Imprimir</button>
         <button type="button" class="btn" id="shareBtn" data-i18n="share">🔗 Enviar à família</button>
         <button type="button" class="btn" id="readBtn" hidden data-i18n="read">🔊 Ler em voz alta</button>
       </div>
@@ -150,6 +156,6 @@
   </div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
-<script src="/app.js" defer></script>
+<script src="./app.js" defer></script>
 </body>
 </html>

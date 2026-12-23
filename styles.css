@@ -1,13 +1,13 @@
 [hidden]{display:none!important}
-@font-face{font-family:Cinzel;src:url(/assets/fonts/Cinzel-Reg.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Cinzel;src:url(/assets/fonts/Cinzel-Semi.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:EBG;src:url(/assets/fonts/EBG-Reg.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:EBG;src:url(/assets/fonts/EBG-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Cormorant;src:url(/assets/fonts/CG-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Cormorant;src:url(/assets/fonts/CG-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Cormorant;src:url(/assets/fonts/CG-Italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:GreatVibes;src:url(/assets/fonts/GreatVibes.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Caveat;src:url(/assets/fonts/Caveat.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;src:url(./assets/fonts/Cinzel-Reg.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url(./assets/fonts/Cinzel-Semi.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:EBG;src:url(./assets/fonts/EBG-Reg.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:EBG;src:url(./assets/fonts/EBG-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(./assets/fonts/CG-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(./assets/fonts/CG-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(./assets/fonts/CG-Italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:GreatVibes;src:url(./assets/fonts/GreatVibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caveat;src:url(./assets/fonts/Caveat.woff2) format("woff2");font-display:swap}
 :root{--red:#7a1420;--red2:#9e1b2b;--pine:#1d4a35;--pine2:#2c6b4c;--gold:#c9a24a;--gold2:#e8cf8a;--cream:#fbf5e8;--paper:#f4ead3;--ink:#2b1c14;--muted:#6f5d4c;--r:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -56,7 +56,7 @@ small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .swatch{width:74px;height:52px;border-radius:10px;border:2px solid #e3d6b8;background-size:cover;background-position:center top}
 .sw input:checked+.swatch{border-color:var(--red2);box-shadow:0 0 0 3px rgba(158,27,43,.18)}
 .sw input:focus-visible+.swatch{outline:2px solid var(--gold)}
-.s-perg{background-image:url(/assets/bg/pergaminho.jpg)}.s-flor{background-image:url(/assets/bg/floresta.jpg)}.s-azul{background-image:url(/assets/bg/azulejo.jpg)}
+.s-perg{background-image:url(./assets/bg/pergaminho.jpg)}.s-flor{background-image:url(./assets/bg/floresta.jpg)}.s-azul{background-image:url(./assets/bg/azulejo.jpg)}
 .more{margin:4px 0 14px;border:1px dashed #d8c8a5;border-radius:12px;padding:8px 12px}
 .more summary{cursor:pointer;color:var(--pine);font-weight:600}
 .more[open] summary{margin-bottom:10px}
@@ -66,7 +66,7 @@ small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .docview{background:#e9dfc8;border-radius:14px;padding:18px;display:flex;justify-content:center}
 #doc{width:100%;max-width:560px;height:auto;box-shadow:0 14px 40px rgba(60,30,10,.28);border-radius:3px;background:#fff}
 #doc.land{max-width:100%}
-.story{background:#fffaf0 url(/assets/bg/pergaminho.jpg) center top/100% auto no-repeat;border-radius:14px;padding:150px clamp(20px,6vw,60px) 40px;font-size:21px;line-height:1.7;box-shadow:inset 0 0 0 1px #e5d6b5}
+.story{background:#fffaf0 url(./assets/bg/pergaminho.jpg) center top/100% auto no-repeat;border-radius:14px;padding:150px clamp(20px,6vw,60px) 40px;font-size:21px;line-height:1.7;box-shadow:inset 0 0 0 1px #e5d6b5}
 .story h3{font-family:GreatVibes;font-weight:400;font-size:46px;color:var(--red2);margin:0 0 14px;line-height:1.1;text-align:center}
 .story p{margin:0 0 14px}
 .story .sig{font-family:GreatVibes;font-size:42px;color:var(--red2);text-align:right}
@@ -92,7 +92,7 @@ small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .envelope{position:relative;width:min(320px,80vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;margin:10px auto 16px;display:block;perspective:800px}
 .env-back,.env-front,.env-flap,.env-letter{position:absolute;inset:0;border-radius:6px}
 .env-back{background:#e8d7b0}
-.env-letter{inset:8% 7% 10%;background:#fffaf0 url(/assets/bg/pergaminho.jpg) center top/cover;transition:transform .9s .35s ease;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.env-letter{inset:8% 7% 10%;background:#fffaf0 url(./assets/bg/pergaminho.jpg) center top/cover;transition:transform .9s .35s ease;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .env-front{background:linear-gradient(to top right,#efe0bd 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(to top left,#f2e4c4 50%,transparent 50.5%) right/50% 100% no-repeat}
 .env-flap{background:linear-gradient(to bottom,#dcc69a,#cfb684);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .6s ease;z-index:3}
 .env-seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d13b48,#7a1420);color:#f6d9a0;font-family:Cinzel;font-weight:600;display:grid;place-items:center;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:opacity .3s}
@@ -117,3 +117,25 @@ small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 }
 .chip{white-space:nowrap}
 @media (max-width:520px){.brand{font-size:12px;letter-spacing:.08em}.top{padding:12px 14px}.chip{padding:6px 10px;font-size:13px}.cd-boxes b{font-size:34px}.cd-boxes div{min-width:52px}}
+/* ---- v3: acabamento mobile / app nativa ---- */
+html{-webkit-tap-highlight-color:transparent}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+button,a,.tab,.chip,.sw{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.chip:active,.tab:active{transform:scale(.97);transition:transform .08s}
+.btn:active{box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.actions .btn{min-height:46px}
+.chip{transition:background .15s,transform .08s}
+@media (max-width:900px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;padding:0}
+  .tab{white-space:normal;text-align:center;border-radius:12px;padding:10px 8px;font-size:15px}
+  .grid{border-radius:var(--r);margin-top:8px}
+}
+@media (max-width:520px){
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions .btn{width:100%;font-size:16px;padding:11px 10px}
+  .actions #shareBtn{grid-column:1 / -1}
+  input,textarea,select{font-size:16px}
+  .hero{padding:22px 18px 40px}
+  .story{padding-top:110px;font-size:19px}
+}
+.studio{scroll-margin-top:8px}

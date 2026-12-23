@@ -1,7 +1,12 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const SITE = 'carta-pai-natal.netlify.app';
+const PUBLIC_BASE = 'https://dayinportugal-coder.github.io/carta-pai-natal/';
+const SITE = 'dayinportugal-coder.github.io/carta-pai-natal';
+const BRIDGE = () => (typeof window.AndroidBridge === 'object' || typeof window.AndroidBridge === 'function') ? window.AndroidBridge : null;
+const IN_APP = () => !!BRIDGE() || location.hostname === 'appassets.androidplatform.net';
+const appBase = () => IN_APP() ? PUBLIC_BASE : new URL('./', location.href).href.split('#')[0];
+function haptic(ms = 12) { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof navigator.vibrate === 'function') { try { navigator.vibrate(ms); } catch (e) {} } }
 const YEAR = (() => { const n = new Date(); return (n.getMonth() === 11 && n.getDate() > 26) ? n.getFullYear() + 1 : n.getFullYear(); })();
 
 /* ---------- i18n ---------- */
@@ -14,7 +19,7 @@ const UI = {
   hDeed:'Write it as if talking to the child ("you learned…", "you helped…").', fGift:'Wished-for gift', phGift:'e.g. a blue bicycle', fMsg:'Special message from Santa (optional)', phMsg:'e.g. Keep being a great big brother to Tom.',
   more:'More options: date, postmark and seal', fDate:'Letter date', fStamp:'Postmark text', fSeal:'Wax seal colour', cRed:'Red', cGreen:'Pine green', cGold:'Gold', cBlue:'Azulejo blue',
   fReason:'Reason on the certificate', phReason:'(if empty, uses the good deed)', fWishes:'Wishes (one per line, up to 6)', phWishes:'a blue bicycle\na dinosaur book', hWishes:'Empty lines are left for the child to write by hand.',
-  reset:'Clear everything', download:'⬇ Save image', print:'🖨 Print / PDF', share:'🔗 Send to family', read:'🔊 Read aloud', stop:'⏹ Stop',
+  reset:'Clear everything', download:'⬇ Save image', pdf:'📄 Save PDF', shareImg:'📤 Share image', print:'🖨 Print', share:'🔗 Send to family', pdfSaved:'PDF saved.', sharedImg:'Image ready to share.', read:'🔊 Read aloud', stop:'⏹ Stop',
   howT:'How to make the magic happen', how1t:'Write', how1:'Name, age, town, a good deed and the gift. The letter changes as you type.', how2t:'Print or send', how2:'Print on A4 ("actual size") or send the link to grandparents: it opens like a North Pole envelope.', how3t:'Leave it by the stocking', how3:'On the night of the 24th, the letter and certificate wait for the child on Christmas morning.',
   packK:'Premium print pack', packT:'Want the version for printing on nice paper?', pk1:'3 high-quality A4 PDF letters, fillable on your computer (Portuguese)', pk2:'Good Behaviour Certificate PDF', pk3:"Child's letter to Santa (2 sheets)", pk4:'2 "North Pole Mail" envelopes to print and fold', packBtn:'See the pack · €4.99', packNote:'Instant download. The app stays free forever.',
   asK:'Also free', asT:'Secret Santa & Christmas Eve list', asP:'Private Secret Santa draw, shared Christmas Eve shopping list and Christmas cards. No sign-up.', asBtn:'Open Secret Santa',
@@ -22,7 +27,7 @@ const UI = {
   q3:'How do I print in good quality?', a3:'Tap "Print / PDF", choose A4 and "actual size" (100%). 120 g/m² paper or heavier looks even better.', q4:'Does it work offline?', a4:'After the first visit, yes: you can install the app on your phone home screen.',
   foot:'Made with love in Portugal by Pedro Carvalho · Day in Portugal', ai:'Illustrations created with the help of AI tools; text and app made by us.', arrK:'North Pole Mail', arrTap:'Tap the envelope to open',
   arrived:n => n ? `A letter has arrived for ${n}!` : 'A letter has arrived!', copied:'Link copied! Paste it into WhatsApp, SMS or email.', saved:'Image saved.', needName:"Type the child's name first.", merry:'Merry Christmas!', cdAfter:'It is Christmas!', makeMine:'Make my own letter' },
- pt: { snowOn:'❄ Neve: sim', snowOff:'❄ Neve: não', stop:'⏹ Parar', arrived:n => n ? `Chegou uma carta para ${n}!` : 'Chegou uma carta!', copied:'Link copiado! Cola-o no WhatsApp, SMS ou email.', saved:'Imagem guardada.', needName:'Escreve primeiro o nome da criança.', merry:'Feliz Natal!', cdAfter:'É Natal!', makeMine:'Fazer a minha carta' }
+ pt: { download:'⬇ Guardar imagem', pdf:'📄 Guardar PDF', shareImg:'📤 Partilhar imagem', print:'🖨 Imprimir', pdfSaved:'PDF guardado.', sharedImg:'Imagem pronta a partilhar.', snowOn:'❄ Neve: sim', snowOff:'❄ Neve: não', stop:'⏹ Parar', arrived:n => n ? `Chegou uma carta para ${n}!` : 'Chegou uma carta!', copied:'Link copiado! Cola-o no WhatsApp, SMS ou email.', saved:'Imagem guardada.', needName:'Escreve primeiro o nome da criança.', merry:'Feliz Natal!', cdAfter:'É Natal!', makeMine:'Fazer a minha carta' }
 };
 const PT_DEFAULTS = {}; // captured from HTML on load
 let lang = localStorage.getItem('cpn_lang') || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : (location.hash.includes('lang=en') ? 'en' : 'pt'));
@@ -53,7 +58,7 @@ function writeForm(d) {
   const f = $('#form');
   FIELDS.forEach(k => {
     if (d[k] === undefined) return;
-    if (k === 'style') { const r = f.querySelector(`input[name=style][value="${d.style}"]`); if (r) r.checked = true; }
+    if (k === 'style') { const r = f.querySelector(`input[name=style][value="${d.style}"]`); if (r && ['pergaminho','floresta','azulejo'].includes(d.style)) r.checked = true; }
     else { f[k].value = d[k]; if (k === 'date' || k === 'stamp') f[k].dataset.touched = d[k] ? '1' : ''; }
   });
 }
@@ -197,7 +202,7 @@ function letterSegs(d) {
 async function drawLetter(cv, d) {
   const W = 1240, H = 1754; cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
   const th = THEMES[d.style] || THEMES.pergaminho; const P = lang === 'pt';
-  ctx.drawImage(await loadImg(`/assets/bg/${d.style || 'pergaminho'}.jpg`), 0, 0, W, H);
+  ctx.drawImage(await loadImg(`./assets/bg/${d.style || 'pergaminho'}.jpg`), 0, 0, W, H);
   frame(ctx, W, H, th, d.style);
   let y = th.top;
   ctr(ctx, P ? 'OFICINA DO PAI NATAL' : "SANTA'S WORKSHOP", W / 2, y, '600 50px Cinzel', th.acc, 'center', 5);
@@ -231,7 +236,7 @@ async function drawLetter(cv, d) {
 async function drawCert(cv, d) {
   const W = 1754, H = 1240; cv.width = W; cv.height = H; const ctx = cv.getContext('2d'); const P = lang === 'pt';
   const th = { ink:'#3b2418', acc:'#9e1b2b', gold:'#b8892f', rule:'#a8916a' };
-  ctx.drawImage(await loadImg('/assets/bg/cert.jpg'), 0, 0, W, H);
+  ctx.drawImage(await loadImg('./assets/bg/cert.jpg'), 0, 0, W, H);
   ctx.strokeStyle = '#9e1b2b'; ctx.lineWidth = 4; ctx.strokeRect(46, 46, W - 92, H - 92);
   ctx.strokeStyle = '#b8892f'; ctx.lineWidth = 1.5; ctx.strokeRect(64, 64, W - 128, H - 128);
   ctr(ctx, P ? 'CERTIFICADO OFICIAL' : 'OFFICIAL CERTIFICATE', W / 2, 318, '600 62px Cinzel', th.acc, 'center', 8);
@@ -266,7 +271,7 @@ async function drawCert(cv, d) {
 async function drawWish(cv, d) {
   const W = 1240, H = 1754; cv.width = W; cv.height = H; const ctx = cv.getContext('2d'); const P = lang === 'pt';
   const style = d.style || 'floresta'; const th = THEMES[style];
-  ctx.drawImage(await loadImg(`/assets/bg/${style}.jpg`), 0, 0, W, H); frame(ctx, W, H, th, style);
+  ctx.drawImage(await loadImg(`./assets/bg/${style}.jpg`), 0, 0, W, H); frame(ctx, W, H, th, style);
   let y = th.top;
   ctr(ctx, P ? 'A MINHA LISTA DE DESEJOS' : 'MY CHRISTMAS WISH LIST', W / 2, y, '600 46px Cinzel', th.acc, 'center', 4);
   ctr(ctx, P ? 'para o Pai Natal · Natal de ' + YEAR : 'for Santa · Christmas ' + YEAR, W / 2, y + 52, '52px GreatVibes', th.gold);
@@ -331,7 +336,7 @@ async function render() {
   const isStory = doc === 'story';
   $('#docView').hidden = isStory; $('#storyView').hidden = !isStory;
   $('#readBtn').hidden = !(isStory && 'speechSynthesis' in window);
-  $('#dlBtn').hidden = isStory;
+  $('#dlBtn').hidden = isStory; $('#pdfBtn').hidden = isStory; $('#imgShareBtn').hidden = isStory;
   if (isStory) { $('#storyView').innerHTML = storyHTML(d); return; }
   await fontsReady;
   const off = document.createElement('canvas');
@@ -343,22 +348,76 @@ async function render() {
 let deb; const schedule = () => { clearTimeout(deb); deb = setTimeout(() => { render(); save(); }, 120); };
 function toast(msg) { const el = $('#toast'); el.textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => el.textContent = '', 4000); }
 const fname = () => { const n = (readForm().name || 'crianca').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase(); return ({ letter: lang === 'pt' ? 'carta-pai-natal' : 'santa-letter', cert: lang === 'pt' ? 'certificado' : 'certificate', wish: lang === 'pt' ? 'lista-desejos' : 'wish-list' })[doc] + '-' + n + '.png'; };
-function download() {
-  cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast(t('saved')); }, 'image/png');
+const blobToB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '').split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); });
+const canvasBlob = (type, q) => new Promise(res => cv.toBlob(res, type, q));
+async function saveBlob(blob, name) {
+  const b = BRIDGE();
+  if (b && b.saveFile) { b.saveFile(name, blob.type || 'application/octet-stream', await blobToB64(blob)); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function download() {
+  haptic();
+  const b = await canvasBlob('image/png'); if (!b) return;
+  await saveBlob(b, fname()); toast(t('saved'));
+}
+/* PDF A4 gerado no dispositivo (imagem JPEG incorporada, sem bibliotecas externas) */
+async function jpegPdf(jpeg, imgW, imgH, landscape) {
+  const pw = landscape ? 841.89 : 595.28, ph = landscape ? 595.28 : 841.89;
+  const enc = new TextEncoder(); const parts = []; const offsets = []; let len = 0;
+  const push = x => { const u = typeof x === 'string' ? enc.encode(x) : x; parts.push(u); len += u.length; };
+  const obj = (n, body, stream) => { offsets[n] = len; push(n + ' 0 obj\n' + body + '\n'); if (stream) { push('stream\n'); push(stream); push('\nendstream\n'); } push('endobj\n'); };
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 4 0 R >> /ProcSet [/PDF /ImageC] >> /Contents 5 0 R >>');
+  obj(4, '<< /Type /XObject /Subtype /Image /Width ' + imgW + ' /Height ' + imgH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>', jpeg);
+  const content = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q';
+  obj(5, '<< /Length ' + content.length + ' >>', content);
+  const xref = len;
+  let x = 'xref\n0 6\n0000000000 65535 f \n';
+  for (let i = 1; i <= 5; i++) x += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  push(x + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+async function downloadPdf() {
+  haptic();
+  const jb = await canvasBlob('image/jpeg', .95); if (!jb) return;
+  const pdf = await jpegPdf(new Uint8Array(await jb.arrayBuffer()), cv.width, cv.height, cv.width > cv.height);
+  await saveBlob(pdf, fname().replace(/\.png$/, '.pdf')); toast(t('pdfSaved'));
+}
+async function shareImage() {
+  haptic();
+  const d = readForm();
+  const text = lang === 'pt' ? 'Uma carta do Polo Norte' + (d.name ? ' para ' + d.name : '') + '! ✉️🎅' : 'A letter from the North Pole' + (d.name ? ' for ' + d.name : '') + '! ✉️🎅';
+  const blob = await canvasBlob('image/png'); if (!blob) return;
+  const b = BRIDGE();
+  if (b && b.sharePngBase64) { b.sharePngBase64(await blobToB64(blob), fname(), text); return; }
+  if (typeof File !== 'undefined' && navigator.canShare && navigator.share) {
+    try { const file = new File([blob], fname(), { type: 'image/png' }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: text, text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  await saveBlob(blob, fname()); toast(t('saved'));
 }
 function doPrint() {
   const pa = $('#printArea'); pa.className = ''; pa.innerHTML = '';
   if (doc === 'story') { pa.innerHTML = `<div class="storyprint">${storyHTML(readForm())}</div>`; }
   else { const land = cv.width > cv.height; pa.classList.add(land ? 'land' : 'port'); const im = new Image(); im.src = cv.toDataURL('image/jpeg', .95); im.alt = ''; pa.appendChild(im); }
-  setTimeout(() => window.print(), 250);
+  haptic();
+  const b = BRIDGE();
+  const go = () => { if (b && b.printPage) b.printPage(); else window.print(); };
+  const img = pa.querySelector('img');
+  if (img && !img.complete) { img.onload = () => setTimeout(go, 60); img.onerror = go; } else setTimeout(go, 250);
 }
 /* share link: data in URL fragment, never sent to a server */
 const b64e = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 async function share() {
   const d = readForm(); if (!d.name) { toast(t('needName')); $('#form').name.focus(); return; }
-  const url = `${location.origin}/#c=${b64e(JSON.stringify(d))}`;
+  const url = `${appBase()}#c=${b64e(JSON.stringify(d))}`;
   const text = lang === 'pt' ? `Chegou uma carta do Polo Norte para ${d.name}! ✉️🎅` : `A letter from the North Pole has arrived for ${d.name}! ✉️🎅`;
+  haptic();
+  const br = BRIDGE();
+  if (br && br.shareText) { br.shareText(text, text + ' ' + url); return; }
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: text, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text + ' ' + url); toast(t('copied')); }
   catch (e) { window.prompt(t('copied'), url); }
@@ -394,6 +453,7 @@ function openShared(d) {
   $('#arrTitle').textContent = t('arrived')(d.name);
   $('#arrival').hidden = false; document.body.style.overflow = 'hidden';
   $('#envBtn').addEventListener('click', () => {
+    haptic([18, 40, 18]);
     $('#envBtn').classList.add('open');
     setTimeout(() => { $('#arrival').hidden = true; document.body.style.overflow = ''; history.replaceState(null, '', location.pathname); setDoc('letter'); document.getElementById('oficina').scrollIntoView(); }, 1500);
   }, { once: true });
@@ -411,10 +471,13 @@ function init() {
   f.addEventListener('input', e => { if (e.target.name === 'date' || e.target.name === 'stamp') e.target.dataset.touched = e.target.value ? '1' : ''; schedule(); });
   f.addEventListener('change', schedule);
   f.addEventListener('submit', e => e.preventDefault());
-  $$('.tab').forEach(b => b.addEventListener('click', () => setDoc(b.dataset.doc)));
+  $$('.tab').forEach(b => b.addEventListener('click', () => { haptic(8); setDoc(b.dataset.doc); }));
+  $$('.sw input, #langBtn, #snowBtn').forEach(b => b.addEventListener('click', () => haptic(8)));
   $('#langBtn').addEventListener('click', () => { lang = lang === 'pt' ? 'en' : 'pt'; localStorage.setItem('cpn_lang', lang); applyLang(); render(); });
   $('#snowBtn').addEventListener('click', () => { snowOn = !snowOn; localStorage.setItem('cpn_snow', snowOn ? 'on' : 'off'); updateSnowBtn(); if (snowOn) snowLoop(); else sx.clearRect(0, 0, sc.width, sc.height); });
   $('#dlBtn').addEventListener('click', download);
+  $('#pdfBtn').addEventListener('click', downloadPdf);
+  $('#imgShareBtn').addEventListener('click', shareImage);
   $('#printBtn').addEventListener('click', doPrint);
   $('#shareBtn').addEventListener('click', share);
   $('#readBtn').addEventListener('click', readAloud);
@@ -424,7 +487,7 @@ function init() {
   tick(); setInterval(tick, 1000);
   if (shared) openShared(shared);
   render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 init();
 })();
